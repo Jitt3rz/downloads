@@ -3,29 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Downloads</title>
+<title>Neblume Downloads</title>
+<meta name="description" content="Programas para Windows e Android, para baixar direto.">
+<meta name="theme-color" content="#2b1640">
+<link rel="icon" href="img/neblume.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-body{font-family:Segoe UI,Arial,sans-serif;background:#eef1f4;color:#1c242c;margin:0;padding:40px 16px}
-main{max-width:720px;margin:auto}
-h1{margin-bottom:8px}
-.app{background:#fff;border:1px solid #ced5dc;border-radius:12px;padding:20px 24px;margin:16px 0}
-.app h2{margin:0 0 6px}
-.app p{margin:6px 0;color:#54606c}
-a.btn{display:inline-block;margin-top:10px;background:#0a5caa;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600}
-.ver{font-size:14px;color:#54606c}
+:root{color-scheme:light;--tinta:#241331;--g:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:62px}
+body{margin:0;background:#2b1640;color:var(--tinta);font:17px/1.55 "Rethink Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}img,svg{max-width:100%;display:block}
+a{color:inherit}:focus-visible{outline:3px solid #ffb44f;outline-offset:3px;border-radius:8px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:18px;align-items:center;padding:10px var(--g);background:#2b1640;color:#fff}
+nav>a{font-weight:800;font-size:20px;text-decoration:none;display:flex;gap:10px;align-items:center;flex:none}nav>a img{width:34px}
+#chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+#chips a{flex:none;padding:10px 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}#chips a:hover{background:#ffffff24}
+header{position:relative;color:#fff;overflow:hidden;background:linear-gradient(#2b1640,#7a2f63 48%,#f0764f 82%,#ffc46b)}
+header>svg{position:absolute;inset:auto 0 0;width:100%;height:100%}
+.capa{position:relative;padding:clamp(48px,9vw,120px) var(--g) clamp(230px,30vw,400px);max-width:1360px;margin:auto}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.03;font-weight:800;max-width:13ch;text-wrap:balance;letter-spacing:-.02em}
+.capa p{margin-top:18px;font-size:clamp(17px,1.7vw,21px);max-width:44ch}
+.app{padding:clamp(44px,6.5vw,92px) var(--g);background:var(--c);color:var(--t)}
+.dentro{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,76px);align-items:center}
+.app:nth-child(even) .arte{order:-1}
+.nome{display:flex;gap:16px;align-items:center}.nome img{width:68px;height:68px;border-radius:17px;object-fit:cover}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.015em;overflow-wrap:anywhere}
+.frase{font-size:clamp(19px,2vw,24px);line-height:1.3;font-weight:600;margin-top:18px;text-wrap:balance}
+.desc{margin-top:12px;max-width:58ch;white-space:pre-line}
+.novo{margin-top:20px}.novo h3{font-size:17px}.novo ul{padding-left:20px;margin-top:4px}
+.baixar{display:inline-flex;gap:12px;align-items:center;min-height:58px;padding:10px 26px;margin-top:26px;border-radius:16px;background:var(--b);color:var(--bt);font-weight:800;font-size:19px;text-decoration:none;transition:transform .15s}
+.baixar:hover{transform:translateY(-3px)}.baixar:active{transform:none}.baixar svg{width:24px;flex:none}
+.dados{margin-top:14px;font-size:15px}
+details{margin-top:10px;font-size:15px}summary{cursor:pointer;padding:8px 0;font-weight:600;width:max-content;max-width:100%}code{font-size:13px;overflow-wrap:anywhere}
+.arte{border-radius:26px;overflow:hidden;aspect-ratio:7/5;background:var(--b);display:grid;place-items:center}
+.arte svg,.arte .foto{width:100%;height:100%;object-fit:cover}.arte .grande{width:42%;border-radius:22%}
+.ajuda{background:#fff;padding:clamp(44px,6vw,84px) var(--g)}.ajuda>div{max-width:1240px;margin:auto}
+.ajuda section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:28px}.ajuda ol{padding-left:22px;margin-top:8px}.ajuda li{margin-top:8px}h3{font-size:21px}
+footer{color:#fff;padding:28px var(--g);font-size:15px}
+#aviso{background:#fff;padding:48px var(--g)}#aviso:empty{display:none}
+@media(max-width:800px){.dentro,.ajuda section{grid-template-columns:minmax(0,1fr)}.app .arte,.app:nth-child(even) .arte{order:-1}nav{gap:8px}.baixar{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:no-preference){.sol{animation:nasce 1.4s cubic-bezier(.2,.8,.2,1) both}@keyframes nasce{from{transform:translateY(150px)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.baixar{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<h1>Downloads</h1>
-<p class="ver">Programas disponíveis para instalar no Windows.</p>
-
-<section class="app">
-<h2>Alinhador 3D - Diagnóstico</h2>
-<p>Versão 0.2.0. Instalador por usuário, sem senha de administrador. Depois de instalado, o programa se atualiza sozinho.</p>
-<p>Requer Windows 10 ou 11 e .NET Framework 4.8 (já vem no Windows).</p>
-<a class="btn" href="https://kmkylpocmfyilglhuppl.supabase.co/storage/v1/object/public/alinhador/Alinhador-3D-Instalador-0.2.0.exe">Baixar instalador 0.2.0</a>
-</section>
-</main>
+<nav aria-label="Programas"><a href="#topo"><img src="img/neblume.svg" alt=""><span id="marca">Neblume</span></a><div id="chips"></div></nav>
+<header id="topo">
+<svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle class="sol" cx="1050" cy="430" r="130" fill="#ffe1a1"/>
+<path d="M0 520C210 430 380 470 560 505s330-120 520-75 260 40 360-10v280H0z" fill="#b8486a"/>
+<path d="M0 585c200-70 330-30 520-10s330-95 560-60 260 20 360-20v205H0z" fill="#7d2f62"/>
+<path d="M0 585c200-70 330-30 520-10-160 20-300 60-520 75z" fill="#94396a"/>
+<path d="M0 655c260-75 420-40 640-30s420-95 800-40v115H0z" fill="#4a1f4f"/>
+<path d="M640 625c220 10 420-95 800-40-300 0-480 55-800 40z" fill="#5e2858"/>
+</svg>
+<div class="capa"><h1 id="titulo">Programas para baixar</h1><p id="frase"></p></div>
+</header>
+<main><div id="apps"></div><div id="aviso" role="status">Carregando os programas...</div>
+<div class="ajuda" id="ajuda"><div><h2>Como instalar</h2><section>
+<div><h3>No Windows</h3><ol><li>Baixe e abra o instalador. Ele não pede senha de administrador.</li><li>Se aparecer "O Windows protegeu o computador", é porque o Windows ainda não conhece o programa. Clique em "Mais informações" e depois em "Executar assim mesmo".</li><li>No Windows 11, o Controle Inteligente de Aplicativos pode bloquear a instalação.</li></ol></div>
+<div><h3>No Android</h3><ol><li>Baixe o arquivo e toque nele para abrir.</li><li>Na primeira vez, o Android pede para permitir instalar apps desta fonte. Permita e volte.</li><li>Toque em Instalar.</li></ol></div>
+</section></div></div></main>
+<footer id="rodape">Neblume</footer>
+<script>{
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const cor=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#3a2a5c';
+const claro=c=>{const n=[1,3,5].map(i=>{const v=parseInt(c.substr(i,2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*n[0]+.7152*n[1]+.0722*n[2]>.24};
+const url=u=>{u=String(u||'');return /^https:\/\//i.test(u)||/^[\w-][\w\-./ ()]*$/.test(u)&&!u.includes('..')?u:''};
+const mb=n=>n>0?(n/1048576).toLocaleString('pt-BR',{maximumFractionDigits:n<1e7?1:0})+' MB':'';
+const pontos=(x,y,s)=>{let r='';for(let l=0;l<5;l++)for(let k=0;k<5;k++)r+=`<circle cx="${x+k*s}" cy="${y+l*s}" r="${l==2&&k==2?s*.36:s*.25}" fill="#fff"/>`;return r};
+const cenas={
+dunas:`<svg viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="d1" x2="0" y2="1"><stop stop-color="#8d2f5f"/><stop offset="1" stop-color="#ff9a5a"/></linearGradient></defs><path fill="url(#d1)" d="M0 0h700v500H0z"/><circle cx="350" cy="235" r="96" fill="#ffe3a6"/><path d="M0 300c120-60 230-40 330-5s210-60 370-20v225H0z" fill="#a83a5f"/><path d="M0 355c170-50 260 5 400-10s180-45 300-25v180H0z" fill="#6d2450"/><rect x="60" y="385" width="580" height="86" rx="22" fill="#2a1029"/><rect x="78" y="401" width="54" height="54" rx="12" fill="#ff9a5a"/><path d="M78 443c18-14 36 2 54-9v9a12 12 0 0 1-12 12H90a12 12 0 0 1-12-12z" fill="#a83a5f"/><circle cx="350" cy="414" r="19" fill="#fff"/><path d="m345 405 14 9-14 9z" fill="#2a1029"/><path d="m296 405 0 18m22-18-15 9 15 9zM404 405v18m-22-18 15 9-15 9z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M230 450h240" stroke="#77546e" stroke-width="6" stroke-linecap="round"/><path d="M230 450h104" stroke="#ff9a5a" stroke-width="6" stroke-linecap="round"/><path d="M560 432v-14m14 20v-28m14 22v-16m14 20v-24" stroke="#ff9a5a" stroke-width="6" stroke-linecap="round"/></svg>`,
+alvos:`<svg viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#cfe4f5" d="M0 0h700v500H0z"/><path d="M0 390h700v110H0z" fill="#8fb4d2"/><path d="M90 440h520" stroke="#0d3357" stroke-width="16" stroke-linecap="round"/><ellipse cx="350" cy="414" rx="250" ry="20" fill="#5f8bb0"/><path d="M132 300c4-34 20-48 58-54l50-66c12-16 26-22 46-22h122c22 0 36 6 50 22l58 66c40 6 58 22 60 56v64c0 12-8 20-20 20H152c-12 0-20-8-20-20z" fill="#0a5caa"/><path d="M132 330h444v36c0 12-8 20-20 20H152c-12 0-20-8-20-20z" fill="#084a8a"/><path d="M212 244l40-52c8-10 16-14 28-14h56v66zm144-66h48c14 0 24 4 32 14l44 52H356z" fill="#e9f4fc"/><g fill="#14212d"><circle cx="222" cy="382" r="54"/><circle cx="488" cy="382" r="54"/></g><g fill="#0d3357"><rect x="172" y="332" width="100" height="100" rx="8"/><rect x="438" y="332" width="100" height="100" rx="8"/></g>${pontos(188,348,17)}${pontos(454,348,17)}<path d="M350 62 222 330M350 62l138 268" stroke="#e8502f" stroke-width="4" stroke-dasharray="10 9"/><rect x="304" y="34" width="92" height="46" rx="10" fill="#14212d"/><circle cx="350" cy="57" r="15" fill="#6fb1e6"/><circle cx="355" cy="52" r="5" fill="#fff"/></svg>`,
+cabide:`<svg viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ffb3c9" d="M0 0h700v500H0z"/><path d="M0 420h700v80H0z" fill="#f388aa"/><path d="M40 92h620" stroke="#7c1f45" stroke-width="12" stroke-linecap="round"/><g fill="none" stroke="#7c1f45" stroke-width="7" stroke-linecap="round"><path d="M170 118V96a13 13 0 1 1 14-13M350 118V96a13 13 0 1 1 14-13M530 118V96a13 13 0 1 1 14-13"/></g><path d="M170 116 96 160l24 46 20-10v148h60V196l20 10 24-46z" fill="#fff6ee"/><path d="M170 116 244 160l-24 46-20-10v148h-30z" fill="#f4dccf"/><path d="M318 122c10 26 54 26 64 0l12 8-12 78 62 176c-60 24-128 24-188 0l62-176-12-78z" fill="#d42a68"/><path d="M362 210l82 174c-26 10-54 16-82 17z" fill="#ab1c51"/><path d="M474 124h112l14 268h-52l-18-176-18 176h-52z" fill="#3e6fa8"/><path d="M530 124h56l14 268h-52l-18-176z" fill="#2f5789"/><path d="M474 124h112l2 22H472z" fill="#264873"/></svg>`};
+const seta='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>';
+function mostra(a){
+ const s=el('article','app');s.id=a.id;const c=cor(a.cor),b=cor(a.botao);
+ s.style.cssText=`--c:${c};--t:${claro(c)?'#1d1026':'#fff'};--b:${b};--bt:${claro(b)?'#1d1026':'#fff'}`;
+ const d=el('div','dentro'),t=el('div'),n=el('div','nome');
+ if(url(a.icone)){const i=el('img');i.src=url(a.icone);i.alt='';n.append(i)}
+ n.append(el('h2','',a.nome));t.append(n);
+ if(a.frase)t.append(el('p','frase',a.frase));if(a.descricao)t.append(el('p','desc',a.descricao));
+ const l=url(a.arquivo);
+ if(l){const k=el('a','baixar');k.href=l;k.innerHTML=seta;k.append(el('span','','Baixar para '+(a.sistema||'Windows')));if(!/^https:/i.test(l))k.setAttribute('download','');t.append(k)}
+ else t.append(el('p','frase','Em breve'));
+ const dt=/^\d{4}-\d\d-\d\d$/.test(a.data||'')?a.data.split('-').reverse().join('/'):'';
+ t.append(el('p','dados',[a.versao&&'Versão '+a.versao,mb(a.tamanho),dt,a.requisitos].filter(Boolean).join(' · ')));
+ if((a.novidades||[]).length){const v=el('details'),u=el('ul');v.append(el('summary','','Novidades desta versão'));a.novidades.forEach(x=>u.append(el('li','',x)));v.append(u);t.append(v)}
+ if(a.sha256){const v=el('details');v.append(el('summary','','Conferir o arquivo'),el('span','','SHA-256: '),el('code','',a.sha256));t.append(v)}
+ const p=el('div','arte');
+ if(url(a.imagem)){const i=el('img','foto');i.src=url(a.imagem);i.alt='Tela do '+a.nome;i.loading='lazy';p.append(i)}
+ else if(Object.hasOwn(cenas,a.cena))p.innerHTML=cenas[a.cena];
+ else if(url(a.icone)){const i=el('img','grande');i.src=url(a.icone);i.alt='';p.append(i)}
+ d.append(t,p);s.append(d);return s}
+fetch('apps.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ $('marca').textContent=j.marca;$('titulo').textContent=j.titulo;$('frase').textContent=j.frase;$('rodape').textContent=j.rodape;document.title=j.marca+' Downloads';
+ const v=j.apps.filter(a=>a.visivel!==false);
+ v.forEach(a=>{$('apps').append(mostra(a));const c=el('a','',a.nome);c.href='#'+a.id;$('chips').append(c)});
+ const h=el('a','','Como instalar');h.href='#ajuda';$('chips').append(h);
+ $('aviso').textContent=v.length?'':'Nenhum programa publicado ainda.';
+ if(location.hash){const x=$(location.hash.slice(1));if(x)x.scrollIntoView()}
+}).catch(()=>{$('aviso').textContent='Não consegui carregar a lista de programas. Atualize a página.'});
+}</script>
+<noscript>Ligue o JavaScript para ver os programas.</noscript>
 </body>
 </html>
